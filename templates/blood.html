@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blood Health Assessment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='appi.css') }}">
+</head>
+<body>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/category">Assessment</a>
+    <a href="/about">About</a>
+</nav>
+
+<div class="container">
+    <div class="card">
+        <h2>Blood / Veins Health Check</h2>
+
+        <form action="/blood-result" method="post">
+
+            <div class="input-group">
+                <input name="name" placeholder="Full Name" required>
+                <input type="number" name="age" placeholder="Age" required>
+            </div>
+
+            <div class="input-group">
+                <select name="diabetes" required>
+                    <option value="">Diabetes</option>
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+
+                <select name="swelling" required>
+                    <option value="">Leg Swelling</option>
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+            </div>
+
+            <button type="submit">Analyze Blood Health</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

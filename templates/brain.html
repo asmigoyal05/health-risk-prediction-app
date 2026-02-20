@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Brain Health Assessment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='appi.css') }}">
+</head>
+<body>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/category">Assessment</a>
+    <a href="/about">About</a>
+</nav>
+
+<div class="container">
+    <div class="card">
+        <h2>Brain Health Check</h2>
+
+        <form action="/brain-result" method="post">
+
+            <div class="input-group">
+                <input name="name" placeholder="Full Name" required>
+                <input type="number" name="age" placeholder="Age" required>
+            </div>
+
+            <div class="input-group">
+                <select name="headache" required>
+                    <option value="">Frequent Headaches</option>
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+
+                <select name="memory" required>
+                    <option value="">Memory Issues</option>
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+            </div>
+
+            <button type="submit">Analyze Brain Health</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

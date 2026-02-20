@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Heart Health Assessment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='appi.css') }}">
+</head>
+<body>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/category">Assessment</a>
+    <a href="/about">About</a>
+</nav>
+
+<div class="container">
+    <div class="card">
+
+        <h2>Heart Health Check</h2>
+        <p class="subtitle">
+            Enter basic details and heart-related information
+        </p>
+
+        <form action="/heart-result" method="post">
+
+            <!-- COMMON DETAILS -->
+            <div class="input-group">
+                <input type="text" name="name" placeholder="Full Name" required>
+                <input type="number" name="age" placeholder="Age" required>
+            </div>
+
+            <div class="input-group">
+                <select name="gender" required>
+                    <option value="">Gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                </select>
+                <input type="number" step="0.1" name="bmi" placeholder="BMI" required>
+            </div>
+
+            <div class="input-group">
+                <select name="smoking" required>
+                    <option value="">Smoking</option>
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+
+                <select name="activity" required>
+                    <option value="">Physical Activity</option>
+                    <option value="low">Low</option>
+                    <option value="moderate">Moderate</option>
+                    <option value="high">High</option>
+                </select>
+            </div>
+
+            <!-- HEART SPECIFIC -->
+            <div class="input-group">
+                <input type="number" name="bp" placeholder="Blood Pressure (systolic)" required>
+                <input type="number" name="cholesterol" placeholder="Cholesterol Level" required>
+            </div>
+
+            <div class="input-group">
+                <select name="chest_pain" required>
+                    <option value="">Chest Pain</option>
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+                <input type="number" name="heart_rate" placeholder="Heart Rate" required>
+            </div>
+
+            <button type="submit">Analyze Heart Health</button>
+
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
