@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Result | Health Risk Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='appi.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/category">Assessment</a>
+        <a href="/about">About</a>
+    </nav>
+
+    <div class="container">
+
+        <div class="card result-card">
+            <h2>{{ organ }} Health Assessment</h2>
+
+            <p class="subtitle">
+                Patient: <b>{{ name }}</b>
+            </p>
+
+            <div class="risk-badge {{ risk|lower|replace(' ', '-') }}">
+                {{ risk }}
+            </div>
+
+            <div class="result-box">
+                <p>{{ advice }}</p>
+            </div>
+
+            <div class="result-box">
+                <h4>Recommended Eating Habits 🍎</h4>
+                <p>{{ diet }}</p>
+            </div>
+
+            <div class="result-box">
+                <h4>Risk Visualization 📊</h4>
+                <canvas id="riskChart"></canvas>
+            </div>
+
+            <a href="/category" class="primary-btn full-width">
+                Check Another Health Area
+            </a>
+        </div>
+
+    </div>
+    <script>
+        const riskScore = {{ risk_score }};
+        const maxScore = {{ max_score }};
+
+        const ctx = document.getElementById('riskChart').getContext('2d');
+
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Risk Score', 'Remaining'],
+                datasets: [{
+                    data: [riskScore, maxScore - riskScore],
+                    backgroundColor: [
+                        '#ff4d4d',
+                        '#e0e0e0'
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                cutout: '70%',
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+    </script>
+
+    <script>
+        const riskScore = {{ risk_score }};
+        const maxScore = {{ max_score }};
+        const color = "{{ chart_color }}";
+
+        const ctx = document.getElementById("riskChart").getContext("2d");
+
+        new Chart(ctx, {
+            type: "doughnut",
+            data: {
+                labels: ["Risk Score", "Safe Zone"],
+                datasets: [{
+                    data: [riskScore, maxScore - riskScore],
+                    backgroundColor: [color, "#eaeaea"],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                cutout: "70%",
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+    </script>
+
+
+</body>
+
+</html>

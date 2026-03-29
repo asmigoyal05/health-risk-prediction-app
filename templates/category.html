@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Select Health Category</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='appi.css') }}">
+    
+</head>
+<body>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/category">Assessment</a>
+    <a href="/about">About</a>
+</nav>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Select Health Area</h2>
+        <p class="subtitle">
+            Choose the body system you want to assess
+        </p>
+
+        <div class="category-grid">
+
+            <a href="/heart" class="category-card">🫀<br>Heart</a>
+            <a href="/kidney" class="category-card">🩺<br>Kidney</a>
+            <a href="/lungs" class="category-card">🫁<br>Lungs</a>
+            <a href="/brain" class="category-card">🧠<br>Brain</a>
+            <a href="/blood" class="category-card">🩸<br>Blood / Veins</a>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Check Health Risk</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='appi.css') }}">
+</head>
+<body>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/category">Assessment</a>
+    <a href="/about">About</a>
+</nav>
+
+<div class="container">
+    <div class="card">
+
+        <h2>Health Risk Assessment</h2>
+        <p class="subtitle">
+            Fill in the patient details below to analyze health risk.
+        </p>
+
+        <form id="healthForm">
+
+            <div class="input-group">
+                <input type="number" name="age" placeholder="Age" required>
+                <select name="gender" required>
+                    <option value="">Gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <input type="number" name="bp" placeholder="Blood Pressure" required>
+                <input type="number" name="heart_rate" placeholder="Heart Rate" required>
+            </div>
+
+            <div class="input-group">
+                <input type="number" name="sugar" placeholder="Sugar Level" required>
+                <input type="text" name="bmi" placeholder="BMI" required>
+            </div>
+
+            <div class="input-group">
+                <select name="smoking" required>
+                    <option value="">Smoking Habit</option>
+                    <option value="yes">Smoker</option>
+                    <option value="no">Non-Smoker</option>
+                </select>
+
+                <select name="activity" required>
+                    <option value="">Physical Activity</option>
+                    <option value="low">Low</option>
+                    <option value="moderate">Moderate</option>
+                    <option value="high">High</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <select name="family_history" required>
+                    <option value="">Family Disease History</option>
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+            </div>
+
+            <button type="submit">Analyze Health Risk</button>
+
+        </form>
+    </div>
+</div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
